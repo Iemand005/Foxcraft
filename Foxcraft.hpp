@@ -16,7 +16,7 @@
 
 #include <EditableGame.hpp>
 #include <Primitives.hpp>
-#include <vr/OpenXR.hpp>
+#include <xr/OpenXR.hpp>
 
 #include <audio/AudioVisualiser.hpp>
 #include <ScreenSaverMode.hpp>
