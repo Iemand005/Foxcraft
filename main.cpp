@@ -31,7 +31,11 @@ int main(int argc, char* argv[]) {
 		fe::LogToFile("Creating Foxcraft game instance...");
 		
 		fe::XRGameOptions options(1200, 800);
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
+		options.useVulkan = true;
+#else
 		options.useVulkan = false;
+#endif
 #ifdef __ANDROID__
 		fe::AndroidSetupAssets("resources");
 		options.launchVR = true;
