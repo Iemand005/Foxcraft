@@ -35,6 +35,9 @@ class Foxcraft : public fe::EditableGame
 public:
 	bool showDebugUI = false;
 
+	void ToggleDebugUI() override { showDebugUI = !showDebugUI; }
+	bool IsDebugUIVisible() const override { return showDebugUI; }
+
 	enum class DebugViewMode { Off, Physics, Full };
 	DebugViewMode debugViewMode = DebugViewMode::Off;
 	bool gamepadStartWasDown_ = false;
