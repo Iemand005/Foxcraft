@@ -507,14 +507,14 @@ public:
 		// Map the generic XR inputs to game actions. Buttons/poses are
 		// refreshed during the previous frame's RedrawVR.
 		auto &xr = GetOpenXR();
-		if (xr.ConsumeGripPress(fe::OpenXR::Hand::Left))
+		if (xr.ConsumeGripPress(fe::xr::OpenXR::Hand::Left))
 			PlaceBlock(true);
-		if (xr.ConsumeGripPress(fe::OpenXR::Hand::Right))
+		if (xr.ConsumeGripPress(fe::xr::OpenXR::Hand::Right))
 			PlaceBlock(false);
 
-		if (xr.ConsumeButtonPress(fe::OpenXR::Button::LeftTrigger))
+		if (xr.ConsumeButtonPress(fe::xr::OpenXR::Button::LeftTrigger))
 			SelectPreviousBlock();
-		if (xr.ConsumeButtonPress(fe::OpenXR::Button::RightTrigger))
+		if (xr.ConsumeButtonPress(fe::xr::OpenXR::Button::RightTrigger))
 			SelectNextBlock();
 	}
 
