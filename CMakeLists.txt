@@ -22,7 +22,7 @@ fenix_configure_game_target(${FOXCRAFT_TARGET}
 )
 
 fenix_copy_resources_post_build(${FOXCRAFT_TARGET})
-fenix_compile_shaders(${FOXCRAFT_TARGET} DEFINES -DFE_VULKAN)
+# fenix_compile_shaders(${FOXCRAFT_TARGET} DEFINES -DFE_VULKAN)
 
 fenix_setup_emscripten(${FOXCRAFT_TARGET}
   RESOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources"
