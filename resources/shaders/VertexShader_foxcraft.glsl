@@ -1,26 +1,14 @@
 #version 330 core
-#extension GL_ARB_separate_shader_objects : enable
-
 layout (location = 0) in ivec3 aPos;
 layout (location = 1) in uint aNormalLayer;
 
-layout (location = 0) out vec3 Normal;
-layout (location = 1) out vec3 FragPos;
-layout (location = 2) out vec2 TexCoord;
+out vec3 Normal;
+out vec3 FragPos;
+out vec2 TexCoord;
 
-#ifdef FE_VULKAN
-layout (push_constant) uniform Push {
-    mat4 model;
-};
-layout (set = 0, binding = 0) uniform Camera {
-    mat4 view;
-    mat4 projection;
-};
-#else
 uniform mat4 model;
 uniform mat4 view;
 uniform mat4 projection;
-#endif
 
 vec3 decodeNormal(uint idx) {
     vec3 dirs[6] = vec3[](
@@ -35,11 +23,12 @@ void main()
 {
     vec3 pos = vec3(aPos);
     uint face = aNormalLayer & 0x7u;
+    uint layer = aNormalLayer >> 3;
     vec3 aNormal = decodeNormal(face);
 
     vec2 uv;
-    if (face < 2u) uv = pos.zy;
-    else if (face < 4u) uv = pos.xz;
+    if (face < 2) uv = pos.zy;
+    else if (face < 4) uv = pos.xz;
     else uv = pos.xy;
 
     vec4 worldPos = model * vec4(pos, 1.0);
